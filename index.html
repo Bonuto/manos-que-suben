@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manos que suben · Clan Prisma</title>
+<meta name="description" content="Escultura del clan Prisma sobre trabajo colaborativo: cinco manos coordinadas llegan más alto que una sola.">
+<meta name="theme-color" content="#16132e">
+<style>
+/* ============ 1. BASE ============ */
+:root{
+  --bg:#16132e; --bg2:#262052; --paper:#f7f5fc; --ink:#1b1930; --muted:#5f5c7a; --line:#e6e1f4;
+  --c1:#ef476f; --c2:#ff9f1c; --c3:#ffd23f; --c4:#06b6a4; --c5:#4f7cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+button{font:inherit}
+
+/* Barra de progreso de lectura */
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5));z-index:50}
+
+/* ============ 2. PORTADA ============ */
+header{background:radial-gradient(120% 80% at 50% 0,var(--bg2),var(--bg));color:#fff;text-align:center;padding:34px 0 0;position:relative;overflow:hidden}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+h1{font-size:clamp(2.1rem,9.5vw,2.9rem);margin:10px 0 8px;font-weight:800}
+.lead{max-width:26ch;margin:0 auto;font-size:1.05rem;opacity:.92}
+.lead b{color:var(--c3)}
+
+/* Contador de manos descubiertas */
+.counter{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.85rem;font-weight:600}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,transform .3s}
+.dots i.on{transform:scale(1.25)}
+
+/* ============ 3. ESCALERA DE MANOS ============ */
+.stairs{display:flex;align-items:flex-end;justify-content:center;gap:7px;padding:14px 0 0}
+.step{flex:1;max-width:96px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(40px)}
+.loaded .step{animation:rise .7s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--i)*.12s + .15s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hand{all:unset;cursor:pointer;display:block;width:100%;position:relative;padding:4px 2px 0;-webkit-tap-highlight-color:transparent;border-radius:14px}
+.hand svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.hand:hover svg{transform:translateY(-4px)}
+.hand:active svg{transform:scale(.94)}
+.hand[aria-expanded="true"] svg{transform:translateY(-10px) scale(1.08)}
+.hand:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Invitación a tocar: la primera mano "respira" hasta que se toca algo */
+.nudge .s1 .hand svg{animation:breathe 1.6s ease-in-out infinite 1.4s}
+@keyframes breathe{50%{transform:translateY(-8px)}}
+/* Check cuando ya se vio */
+.hand .ok{position:absolute;top:2px;right:6px;width:22px;height:22px;border-radius:50%;background:#fff;color:#16132e;font-size:.8rem;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+.hand.seen .ok{transform:scale(1)}
+.pedestal{width:100%;margin-top:-4px;border-radius:12px 12px 0 0;display:flex;justify-content:center;padding-top:7px;font-weight:800;font-size:.9rem;color:rgba(0,0,0,.5)}
+.s1 .pedestal{height:26px;background:var(--c1)} .s2 .pedestal{height:50px;background:var(--c2)}
+.s3 .pedestal{height:74px;background:var(--c3)} .s4 .pedestal{height:98px;background:var(--c4)}
+.s5 .pedestal{height:122px;background:var(--c5);color:rgba(255,255,255,.85)}
+.step:nth-child(1){--i:0}.step:nth-child(2){--i:1}.step:nth-child(3){--i:2}.step:nth-child(4){--i:3}.step:nth-child(5){--i:4}
+
+/* ============ 4. TARJETA DE CADA MANO ============ */
+.panel-zone{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 40px,var(--paper) 40px);padding-bottom:6px}
+#panel{background:#fff;border-radius:20px;padding:20px;box-shadow:0 14px 34px rgba(22,19,46,.2);border-top:6px solid var(--c1);min-height:150px;position:relative}
+#panel.pop{animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{opacity:.4;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#panel .tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#panel h3{font-size:1.4rem;margin:4px 0 6px}
+#panel p{font-size:1.02rem}
+#panel .quote{margin-top:12px;background:var(--paper);border-radius:12px;padding:12px 14px;font-size:.96rem}
+#panel .quote b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+#panel .quote span+b{margin-top:8px}
+#next{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--bg);color:#fff;font-weight:700;cursor:pointer;transition:transform .15s}
+#next:active{transform:scale(.97)}
+
+/* Mensaje de equipo completo */
+#done{display:none;margin-top:14px;border-radius:14px;padding:14px 16px;background:linear-gradient(120deg,#fff3d6,#e6fbf7);font-weight:600;text-align:center}
+#done.show{display:block;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+
+/* ============ 5. CONTENIDO ============ */
+main section{padding:34px 0 4px}
+.kicker{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+h2{font-size:1.55rem;margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* Resumen en 10 segundos */
+.tldr{background:var(--bg);color:#fff;border-radius:20px;padding:22px}
+.tldr p{font-size:1.15rem;line-height:1.45}
+.tldr b{color:var(--c3)}
+
+/* Tarjetas de significado */
+.grid{display:grid;gap:12px}
+.mean{display:flex;gap:14px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(22,19,46,.06);border-left:6px solid var(--k)}
+.mean .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--k);display:grid;place-items:center}
+.mean .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mean h3{font-size:1.05rem;margin-bottom:2px}
+.mean p{color:var(--muted);font-size:.97rem}
+
+/* Materiales */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 2px 10px rgba(22,19,46,.06);font-weight:600;display:flex;align-items:center;gap:10px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--k)}
+.note{margin-top:12px;color:var(--muted);font-size:.93rem}
+
+/* Aprendizajes */
+.learn{display:grid;gap:12px}
+.l{background:#fff;border-radius:18px;padding:16px 16px 16px 18px;box-shadow:0 2px 10px rgba(22,19,46,.06);display:flex;gap:14px}
+.l .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--k);color:#fff;font-weight:800;display:grid;place-items:center}
+.l h3{font-size:1.05rem;margin-bottom:2px}
+.l p{color:var(--muted);font-size:.97rem}
+
+/* Pie */
+footer{margin-top:40px;background:var(--bg);color:#fff;text-align:center;padding:30px 20px 34px}
+footer .mini{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+footer .mini i{width:26px;height:8px;border-radius:4px}
+footer b{display:block;font-size:1.1rem}
+footer span{font-size:.86rem;opacity:.75}
+
+/* Confeti */
+.confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .step,.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- ============ PORTADA + ESCALERA ============ -->
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Clan Prisma · Trabajo colaborativo</p>
+    <h1>Manos que suben</h1>
+    <p class="lead">Una mano sola no llega. <b>Cinco coordinadas, sí.</b></p>
+    <div class="counter" aria-live="polite"><span id="count">Toca las manos</span><span class="dots" id="dots"></span></div>
+    <div class="stairs nudge" id="stairs" role="group" aria-label="Las cinco manos del equipo"></div>
+  </div>
+</header>
+
+<!-- ============ TARJETA DE LA MANO ============ -->
+<div class="panel-zone">
+  <div class="wrap">
+    <div id="panel" aria-live="polite"></div>
+    <button id="next" type="button">Siguiente mano →</button>
+    <div id="done">¡Equipo completo! Las cinco manos, juntas, llegan más alto.</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ EN 10 SEGUNDOS ============ -->
+  <section class="reveal">
+    <div class="tldr">
+      <p>Un panel de cartón de más de <b>1 metro</b>, doblado en zigzag, con <b>cinco manos de colores</b> que suben apoyadas unas sobre otras: así se ve el trabajo colaborativo.</p>
+    </div>
+  </section>
+
+  <!-- ============ SIGNIFICADO ============ -->
+  <section class="reveal">
+    <p class="kicker">Significado</p>
+    <h2>¿Qué dice cada detalle?</h2>
+    <div class="grid">
+      <div class="mean" style="--k:var(--c1)">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="12" cy="15" r="4"/></svg></div>
+        <div><h3>Colores distintos</h3><p>Cada persona aporta algo propio. Colaborar no es hacer todos lo mismo, sino sumar capacidades diferentes.</p></div>
+      </div>
+      <div class="mean" style="--k:var(--c4)">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+        <div><h3>Manos que suben</h3><p>Al coordinar las acciones, el equipo logra resultados que ninguno alcanzaría solo.</p></div>
+      </div>
+      <div class="mean" style="--k:var(--c5)">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 18l5-12 4 12 4-12 5 12"/></svg></div>
+        <div><h3>Panel en zigzag</h3><p>La estructura se sostiene porque sus partes se apoyan entre sí, como un equipo con roles claros.</p></div>
+      </div>
+      <div class="mean" style="--k:var(--c2)">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 17H3z"/></svg></div>
+        <div><h3>Prisma</h3><p>Como el nombre del clan: distintos colores que conviven en un mismo conjunto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MATERIALES ============ -->
+  <section class="reveal">
+    <p class="kicker">Materiales</p>
+    <h2>Hecha con lo que había</h2>
+    <div class="chips">
+      <span class="chip" style="--k:var(--c2)"><i></i>Cartón grande</span>
+      <span class="chip" style="--k:var(--c1)"><i></i>Papel lustre</span>
+      <span class="chip" style="--k:var(--c5)"><i></i>Cinta o pegamento</span>
+    </div>
+    <p class="note">Materiales reciclados, fáciles de conseguir y de trabajar entre todos.</p>
+  </section>
+
+  <!-- ============ APRENDIZAJES ============ -->
+  <section class="reveal">
+    <p class="kicker">Aprendizajes</p>
+    <h2>Tres cosas que nos llevamos</h2>
+    <div class="learn">
+      <div class="l" style="--k:var(--c1)"><span class="n">1</span><div><h3>Coordinar pesa más que hacer mucho cada uno</h3><p>Con roles claros avanzamos más rápido y evitamos repetir trabajo.</p></div></div>
+      <div class="l" style="--k:var(--c4)"><span class="n">2</span><div><h3>Las ideas simples comunican mucho</h3><p>Con pocos materiales y una idea clara representamos el tema de forma visible.</p></div></div>
+      <div class="l" style="--k:var(--c5)"><span class="n">3</span><div><h3>Comunicación y tiempo son clave</h3><p>Con poco plazo, decidir rápido y repartir tareas hizo la diferencia.</p></div></div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="mini"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i></div>
+  <b>Clan Prisma</b>
+  <span>Taller de Innovación y Emprendimiento I · Desafío Innovación a Mil</span>
+</footer>
+
+<script>
+/* ============ 6. DATOS DE LAS MANOS (editar aquí) ============
+   Solo roles, sin nombres propios.
+   mine / learned: frase de cada persona. Si están vacías, la tarjeta no muestra ese cuadro.
+   Estructura sugerida (máx. 25 palabras):
+   mine:    "Qué hice, concreto."
+   learned: "Una idea sobre trabajar en equipo."                                         */
+var HANDS = [
+  { role:"Coordinación",           task:"Lideró la coordinación del equipo.",                    color:"#ef476f", mine:"", learned:"" },
+  { role:"Materiales y armado",    task:"Consiguió el cartón y armó el panel en zigzag.",        color:"#ff9f1c", mine:"", learned:"" },
+  { role:"QR y conceptualización", task:"Creó el código QR y el texto de conceptualización.",    color:"#ffd23f", mine:"", learned:"" },
+  { role:"Informe",                task:"Redactó el informe y coordinó su entrega.",             color:"#06b6a4", mine:"", learned:"" },
+  { role:"Guion y ensayos",        task:"Preparó el guion de la presentación y los ensayos.",    color:"#4f7cff", mine:"", learned:"" }
+];
+
+/* ============ 7. DIBUJO DE LA MANO ============ */
+function handSVG(c){
+  return '<svg viewBox="0 0 100 124" aria-hidden="true">'
+   +'<g fill="'+c+'">'
+   +'<rect x="6" y="62" width="17" height="44" rx="8.5" transform="rotate(-28 14 104)"/>'
+   +'<rect x="22" y="26" width="14" height="54" rx="7"/>'
+   +'<rect x="37.5" y="14" width="14" height="66" rx="7"/>'
+   +'<rect x="53" y="22" width="14" height="58" rx="7"/>'
+   +'<rect x="68.5" y="38" width="12.5" height="42" rx="6.25"/>'
+   +'<rect x="20" y="58" width="62" height="60" rx="22"/>'
+   +'</g>'
+   +'<g fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.6" stroke-linecap="round">'
+   +'<path d="M36.8 50v22M52.3 50v22M67.8 54v18"/></g>'
+   +'<ellipse cx="42" cy="86" rx="16" ry="10" fill="#fff" opacity=".2"/>'
+   +'</svg>';
+}
+
+/* ============ 8. ESCALERA, TARJETA Y PROGRESO ============ */
+var stairs=document.getElementById("stairs"), panel=document.getElementById("panel");
+var countEl=document.getElementById("count"), dotsEl=document.getElementById("dots");
+var nextBtn=document.getElementById("next"), doneEl=document.getElementById("done");
+var buttons=[], seen={}, current=0, finished=false;
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+HANDS.forEach(function(h,i){
+  var step=document.createElement("div"); step.className="step s"+(i+1);
+  var b=document.createElement("button"); b.className="hand"; b.type="button";
+  b.setAttribute("aria-label","Mano "+(i+1)+": "+h.role); b.setAttribute("aria-expanded","false");
+  b.innerHTML=handSVG(h.color)+'<span class="ok" aria-hidden="true">✓</span>';
+  b.addEventListener("click",function(){ show(i,true); });
+  var p=document.createElement("div"); p.className="pedestal"; p.textContent=i+1;
+  step.appendChild(b); step.appendChild(p); stairs.appendChild(step); buttons.push(b);
+  var d=document.createElement("i"); dotsEl.appendChild(d);
+});
+
+function esc(t){ var d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+
+function show(i,byUser){
+  var h=HANDS[i]; current=i;
+  buttons.forEach(function(b,k){ b.setAttribute("aria-expanded",k===i?"true":"false"); });
+  var q="";
+  if(h.mine||h.learned){
+    q='<div class="quote">'
+     +(h.mine?'<b>Mi aporte</b><span>'+esc(h.mine)+'</span>':'')
+     +(h.learned?'<b>Lo que aprendí</b><span>'+esc(h.learned)+'</span>':'')+'</div>';
+  }
+  panel.style.borderTopColor=h.color;
+  panel.innerHTML='<div class="tag">Mano '+(i+1)+' de 5</div><h3>'+esc(h.role)+'</h3><p>'+esc(h.task)+'</p>'+q;
+  panel.classList.remove("pop"); void panel.offsetWidth; panel.classList.add("pop");
+  if(byUser){
+    stairs.classList.remove("nudge");
+    seen[i]=true; buttons[i].classList.add("seen");
+    if(navigator.vibrate){ try{ navigator.vibrate(12); }catch(e){} }
+    updateProgress();
+  }
+}
+
+function updateProgress(){
+  var n=Object.keys(seen).length;
+  Array.prototype.forEach.call(dotsEl.children,function(d,k){
+    var on=!!seen[k]; d.className=on?"on":""; d.style.background=on?HANDS[k].color:"";
+  });
+  countEl.textContent=n<5?(n+" de 5 manos"):"¡5 de 5!";
+  nextBtn.textContent=n<5?"Siguiente mano →":"Volver a la primera mano";
+  if(n===5 && !finished){ finished=true; doneEl.classList.add("show"); if(!reduce) burst(); }
+}
+
+nextBtn.addEventListener("click",function(){
+  var n=Object.keys(seen).length;
+  var target=(n<5)?(function(){ for(var k=1;k<=5;k++){ var j=(current+k)%5; if(!seen[j]) return j; } return (current+1)%5; })():0;
+  show(target,true);
+});
+
+/* Confeti ligero con los 5 colores */
+function burst(){
+  var cols=["#ef476f","#ff9f1c","#ffd23f","#06b6a4","#4f7cff"];
+  for(var k=0;k<46;k++){
+    var c=document.createElement("div"); c.className="confetti";
+    c.style.left=(Math.random()*100)+"vw"; c.style.background=cols[k%5];
+    c.style.animationDuration=(1.6+Math.random()*1.4)+"s"; c.style.animationDelay=(Math.random()*.4)+"s";
+    document.body.appendChild(c);
+    (function(el){ setTimeout(function(){ el.remove(); },3600); })(c);
+  }
+}
+
+/* ============ 9. ANIMACIÓN DE ENTRADA, SCROLL Y BARRA ============ */
+show(0,false);
+requestAnimationFrame(function(){ document.body.classList.add("loaded"); });
+
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.12}):null;
+Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){ io?io.observe(el):el.classList.add("in"); });
+
+var bar=document.getElementById("bar");
+window.addEventListener("scroll",function(){
+  var h=document.documentElement; var m=h.scrollHeight-h.clientHeight;
+  bar.style.width=(m>0?(h.scrollTop/m*100):0)+"%";
+},{passive:true});
+</script>
+</body>
+</html>
